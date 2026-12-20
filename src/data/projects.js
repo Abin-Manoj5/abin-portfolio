@@ -4,6 +4,8 @@ const projects = [
     id: "smart-ai-trip-planner",
     title: "Smart AI Trip Planner",
     category: "AI-Powered Web Application",
+    type: "Full Stack",
+
     description:
       "An intelligent travel planning application designed to help users discover destinations and organize personalized travel experiences.",
 
@@ -26,6 +28,7 @@ const projects = [
     id: "personal-portfolio",
     title: "Personal Portfolio Website",
     category: "Personal Web Development",
+    type: "Frontend",
 
     description:
       "A modern personal portfolio showcasing my technical skills, projects, experience, certifications, and development journey.",
@@ -56,6 +59,7 @@ const projects = [
     id: "explore-kerala-travels",
     title: "Explore Kerala Travels",
     category: "Travel Website",
+    type: "Frontend",
 
     description:
       "A frontend travel website developed to showcase the beauty of Kerala. It allows visitors to explore popular tourist destinations, discover travel packages and view detailed information about different places across Kerala.",
@@ -89,6 +93,7 @@ const projects = [
     id: "old-html-portfolio",
     title: "Personal Portfolio – HTML Version",
     category: "Personal Web Development",
+    type: "Frontend",
 
     description:
       "My earlier personal portfolio website, developed using traditional frontend technologies. This project represents my initial web development experience and showcases my skills, projects and professional introduction through a responsive website.",

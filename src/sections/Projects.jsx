@@ -12,62 +12,8 @@ import {
   FiChevronRight,
 } from "react-icons/fi";
 
+import projects from "../data/projects";
 import "./Projects.css";
-
-const projects = [
-  {
-    id: 1,
-    title: "Smart AI Trip Planner",
-    category: "Full Stack",
-    description:
-      "An intelligent travel planning application designed to help users discover destinations and organize personalized trips.",
-    technologies: ["React", "JavaScript", "Python"],
-    image: "/projects/trip planner.png",
-    github: "#",
-    demo: "#",
-    featured: true,
-    detailId: "smart-ai-trip-planner",
-  },
-  {
-    id: 2,
-    title: "Personal Portfolio",
-    category: "Frontend",
-    description:
-      "A modern personal portfolio showcasing my technical skills, professional journey, projects and achievements.",
-    technologies: ["React", "CSS", "Framer Motion"],
-    image: "/projects/portfolio.png",
-    github: "#",
-    demo: "#",
-    featured: false,
-    detailId: "personal-portfolio",
-  },
-  {
-    id: 3,
-    title: "Explore Kerala Travels",
-    category: "Frontend",
-    description:
-      "A travel website showcasing the beauty of Kerala through tourist destinations, travel packages and detailed destination information.",
-    technologies: ["React", "JavaScript", "CSS", "React Router"],
-    image: "/projects/explore-kerala.png",
-    github: "https://github.com/Abin-Manoj5/explore-kerala-travels",
-    demo: "#",
-    featured: false,
-    detailId: "explore-kerala-travels",
-  },
-  {
-    id: 4,
-    title: "Personal Portfolio – HTML",
-    category: "Frontend",
-    description:
-      "My earlier personal portfolio website, developed using traditional frontend technologies to showcase my skills, projects and web development journey.",
-    technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    image: "/projects/old-portfolio.png",
-    github: "https://github.com/Abin-Manoj5/abin-manoj5.github.io",
-    demo: "#",
-    featured: false,
-    detailId: "old-html-portfolio",
-  },
-];
 
 const filters = ["All", "Frontend", "Full Stack"];
 
@@ -77,11 +23,12 @@ function Projects() {
 
   const sliderRef = useRef(null);
 
+  // Filter projects
   const filteredProjects =
     activeFilter === "All"
       ? projects
       : projects.filter(
-          (project) => project.category === activeFilter
+          (project) => project.type === activeFilter
         );
 
   // Reset carousel when filter changes
@@ -96,7 +43,7 @@ function Projects() {
     }
   }, [activeFilter]);
 
-  // Scroll to a particular project
+  // Navigate to a particular project
   const goToProject = (index) => {
     if (!sliderRef.current) return;
 
@@ -115,7 +62,7 @@ function Projects() {
     setActiveIndex(index);
   };
 
-  // Previous / Next navigation
+  // Previous and next navigation
   const scrollProjects = (direction) => {
     const nextIndex =
       direction === "right"
@@ -125,7 +72,7 @@ function Projects() {
     goToProject(nextIndex);
   };
 
-  // Update active pagination dot while scrolling
+  // Update active pagination dot
   const handleScroll = () => {
     if (!sliderRef.current) return;
 
@@ -156,8 +103,10 @@ function Projects() {
   };
 
   return (
-    <section className="projects-section section" id="projects">
-
+    <section
+      className="projects-section section"
+      id="projects"
+    >
       <div className="projects-glow projects-glow-one"></div>
       <div className="projects-glow projects-glow-two"></div>
 
@@ -179,7 +128,8 @@ function Projects() {
           </span>
 
           <h2>
-            Things I've <span className="gradient-text">Built.</span>
+            Things I've{" "}
+            <span className="gradient-text">Built.</span>
           </h2>
 
           <p>
@@ -211,7 +161,10 @@ function Projects() {
             {filters.map((filter) => (
               <button
                 key={filter}
-                className={activeFilter === filter ? "active" : ""}
+                type="button"
+                className={
+                  activeFilter === filter ? "active" : ""
+                }
                 onClick={() => setActiveFilter(filter)}
               >
                 {filter}
@@ -226,7 +179,6 @@ function Projects() {
             ))}
 
           </div>
-
         </div>
 
         {/* Project Carousel */}
@@ -248,7 +200,7 @@ function Projects() {
                   layout
                   key={project.id}
                   className={`project-card ${
-                    project.featured ? "featured-project" : ""
+                    index === 0 ? "featured-project" : ""
                   }`}
                   initial={{ opacity: 0, y: 35 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -260,7 +212,7 @@ function Projects() {
                   whileHover={{ y: -4 }}
                 >
 
-                  {/* Image */}
+                  {/* Project Image */}
 
                   <div className="project-image">
 
@@ -278,27 +230,27 @@ function Projects() {
                       {project.category}
                     </span>
 
-                    {project.featured && (
+                    {index === 0 && (
                       <span className="featured-label">
                         FEATURED PROJECT
                       </span>
                     )}
 
                     <Link
-  to={`/projects/${project.detailId}`}
-  className="project-image-overlay"
-  aria-label={`Explore ${project.title}`}
->
-  <div className="project-preview-icon">
-    <FiArrowUpRight />
-  </div>
+                      to={`/projects/${project.id}`}
+                      className="project-image-overlay"
+                      aria-label={`Explore ${project.title}`}
+                    >
+                      <div className="project-preview-icon">
+                        <FiArrowUpRight />
+                      </div>
 
-  <span>EXPLORE PROJECT</span>
-</Link>
+                      <span>EXPLORE PROJECT</span>
+                    </Link>
 
                   </div>
 
-                  {/* Content */}
+                  {/* Project Content */}
 
                   <div className="project-content">
 
@@ -307,7 +259,7 @@ function Projects() {
                       <h3>{project.title}</h3>
 
                       <span className="project-number">
-                        {String(project.id).padStart(2, "0")}
+                        {String(projects.indexOf(project) + 1).padStart(2, "0")}
                       </span>
 
                     </div>
@@ -319,18 +271,20 @@ function Projects() {
                     <div className="project-technologies">
 
                       {project.technologies.map((tech) => (
-                        <span key={tech}>{tech}</span>
+                        <span key={tech}>
+                          {tech}
+                        </span>
                       ))}
 
                     </div>
 
-                    {/* Actions */}
+                    {/* Project Actions */}
 
                     <div className="project-actions">
 
                       <div className="project-main-actions">
 
-                        {project.github !== "#" ? (
+                        {project.github ? (
                           <a
                             href={project.github}
                             target="_blank"
@@ -347,9 +301,9 @@ function Projects() {
                           </span>
                         )}
 
-                        {project.demo !== "#" ? (
+                        {project.live ? (
                           <a
-                            href={project.demo}
+                            href={project.live}
                             target="_blank"
                             rel="noreferrer"
                             className="project-demo"
@@ -367,7 +321,7 @@ function Projects() {
                       </div>
 
                       <Link
-                        to={`/projects/${project.detailId}`}
+                        to={`/projects/${project.id}`}
                         className="project-details-link"
                         aria-label={`View details for ${project.title}`}
                       >
@@ -393,6 +347,7 @@ function Projects() {
             <div className="projects-carousel-controls">
 
               <button
+                type="button"
                 className="projects-arrow"
                 onClick={() => scrollProjects("left")}
                 disabled={activeIndex === 0}
@@ -406,6 +361,7 @@ function Projects() {
                 {filteredProjects.map((project, index) => (
 
                   <button
+                    type="button"
                     key={project.id}
                     className={`projects-dot ${
                       activeIndex === index ? "active" : ""
@@ -419,9 +375,12 @@ function Projects() {
               </div>
 
               <button
+                type="button"
                 className="projects-arrow"
                 onClick={() => scrollProjects("right")}
-                disabled={activeIndex === filteredProjects.length - 1}
+                disabled={
+                  activeIndex === filteredProjects.length - 1
+                }
                 aria-label="Next project"
               >
                 <FiChevronRight />
@@ -431,19 +390,19 @@ function Projects() {
 
           )}
 
-          <button
-  className="projects-scroll-hint"
-  onClick={() => {
-    sliderRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
-  }}
-  type="button"
->
-  <FiArrowUpRight />
-  Explore my projects
-</button>
+          {/* View All Projects */}
+
+          <div className="projects-view-all">
+
+            <Link
+              to="/projects"
+              className="projects-scroll-hint"
+            >
+              View All Projects
+              <FiArrowUpRight />
+            </Link>
+
+          </div>
 
         </div>
 
@@ -459,14 +418,15 @@ function Projects() {
 
           <span className="projects-footer-line"></span>
 
-          <span>MORE IDEAS. MORE CREATIONS. MORE TO COME.</span>
+          <span>
+            MORE IDEAS. MORE CREATIONS. MORE TO COME.
+          </span>
 
           <span className="projects-footer-line"></span>
 
         </motion.div>
 
       </div>
-
     </section>
   );
 }

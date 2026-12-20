@@ -764,3 +764,54 @@
   text-decoration: none;
   cursor: pointer;
 }
+
+
+
+/* VIEW ALL PROJECTS BUTTON */
+
+.projects-view-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.projects-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 14px 30px;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+.projects-scroll-hint svg {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.projects-scroll-hint:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.4);
+  color: #ffffff;
+}
+
+.projects-scroll-hint:hover svg {
+  transform: translate(4px, -4px);
+}

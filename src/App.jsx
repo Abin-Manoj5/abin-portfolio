@@ -15,6 +15,7 @@ import Certifications from "./sections/Certifications";
 import Projects from "./sections/Projects";
 import Github from "./sections/Github";
 import Contact from "./sections/Contact";
+import AllProjects from "./pages/AllProjects";
 
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
@@ -137,6 +138,7 @@ const section = document.getElementById(sectionId);
             path="/projects/:id"
             element={<ProjectDetails />}
           />
+          <Route path="/projects" element={<AllProjects />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

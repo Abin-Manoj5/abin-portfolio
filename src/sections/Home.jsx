@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import {
   FiDownload,
@@ -12,18 +12,17 @@ import {
 import "./Home.css";
 
 function Home() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="hero-section" id="home">
-
       <div className="hero-container">
-
-        {/* LEFT CONTENT */}
 
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, x: -50 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
 
           <div className="availability">
@@ -38,7 +37,7 @@ function Home() {
           </h1>
 
           <h2 className="hero-role">
-            I'm a {" "}
+            I'm a{" "}
             <TypeAnimation
               sequence={[
                 "Python Developer",
@@ -56,13 +55,13 @@ function Home() {
           </h2>
 
           <p className="hero-description">
-  A 2026 BCA graduate passionate about building modern,
-  responsive and user-friendly web applications.
-  Currently improving my Python Full Stack Development
-  skills and exploring modern frontend technologies.
-  I enjoy solving problems, learning new technologies,
-  and turning creative ideas into practical digital solutions.
-</p>
+            A 2026 BCA graduate passionate about building modern,
+            responsive and user-friendly web applications.
+            Currently improving my Python Full Stack Development
+            skills and exploring modern frontend technologies.
+            I enjoy solving problems, learning new technologies,
+            and turning creative ideas into practical digital solutions.
+          </p>
 
           <div className="hero-buttons">
 
@@ -78,15 +77,30 @@ function Home() {
 
           <div className="hero-socials">
 
-            <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a
+              href="https://github.com/Abin-Manoj5"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
               <FiGithub />
             </a>
 
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a
+              href="https://linkedin.com/in/abin-manoj-1170b233a/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
               <FiLinkedin />
             </a>
 
-            <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a
+              href="https://instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
               <FiInstagram />
             </a>
 
@@ -94,13 +108,11 @@ function Home() {
 
         </motion.div>
 
-        {/* RIGHT IMAGE */}
-
         <motion.div
           className="hero-image-container"
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.7 }}
         >
 
           <div className="hero-glow"></div>
@@ -110,13 +122,17 @@ function Home() {
               src="/new.jpeg"
               alt="Abin Manoj"
               className="hero-image"
+              width="500"
+              height="500"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
           <motion.div
             className="floating-card floating-card-one"
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
+            animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
+            transition={{ duration: 4, repeat: Infinity }}
           >
             <FiCode />
             <span>Clean Code</span>
@@ -124,8 +140,8 @@ function Home() {
 
           <motion.div
             className="floating-card floating-card-two"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
+            animate={shouldReduceMotion ? undefined : { y: [0, 10, 0] }}
+            transition={{ duration: 5, repeat: Infinity }}
           >
             <span className="floating-dot"></span>
             <span>Creative Developer</span>
