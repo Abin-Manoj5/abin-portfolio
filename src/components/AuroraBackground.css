@@ -1,0 +1,80 @@
+.aurora-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-light {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: auroraMove 16s ease-in-out infinite alternate;
+}
+
+.aurora-one {
+  background: #8b5cf6;
+  top: -250px;
+  left: -200px;
+}
+
+.aurora-two {
+  background: #2563eb;
+  right: -200px;
+  top: 25%;
+  animation-delay: -5s;
+}
+
+.aurora-three {
+  background: #c026d3;
+  bottom: -300px;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+@keyframes auroraMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(120px, 100px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-100px, 130px) scale(0.9);
+  }
+}
+
+/* Light mode */
+/* Light mode */
+[data-theme="light"] .aurora-light,
+.light-theme .aurora-light {
+  opacity: 0.32;
+  filter: blur(95px);
+}
+
+[data-theme="light"] .aurora-one,
+.light-theme .aurora-one {
+  background: #7c3aed;
+}
+
+[data-theme="light"] .aurora-two,
+.light-theme .aurora-two {
+  background: #2563eb;
+}
+
+[data-theme="light"] .aurora-three,
+.light-theme .aurora-three {
+  background: #a21caf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-light {
+    animation: none;
+  }
+}

@@ -1,0 +1,64 @@
+/* Soft trailing glow */
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 45px;
+  margin-left: -22.5px;
+  margin-top: -22.5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 100000;
+}
+
+/* Minimal pointer */
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #A78BFA;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+  pointer-events: none;
+  z-index: 100001;
+}
+
+.cursor-dot-hover {
+  background: #ffffff;
+  box-shadow: 0 0 12px #8B5CF6;
+}
+
+/* Hide default pointer on desktop */
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+/* Touch devices */
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow,
+  .cursor-dot {
+    display: none;
+  }
+
+  body,
+  body * {
+    cursor: auto !important;
+  }
+}

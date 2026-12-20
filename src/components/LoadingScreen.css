@@ -1,0 +1,89 @@
+/* Loading Screen */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #09090D;
+  overflow: hidden;
+}
+
+/* Background glow */
+
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: rgba(139, 92, 246, 0.13);
+  filter: blur(120px);
+  border-radius: 50%;
+}
+
+/* AM Logo */
+
+.loader-logo {
+  position: relative;
+  font-size: 75px;
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: transparent;
+  background: linear-gradient(135deg, #A78BFA, #7C3AED);
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 45px rgba(139, 92, 246, 0.25);
+}
+
+/* Name */
+
+.loader-name {
+  position: relative;
+  margin-top: 12px;
+  color: #F8FAFC;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 6px;
+}
+
+/* Progress Bar */
+
+.loader-track {
+  position: relative;
+  width: 180px;
+  height: 3px;
+  margin-top: 35px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.loader-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #7C3AED, #A78BFA);
+  box-shadow: 0 0 15px #8B5CF6;
+}
+
+/* Loading Text */
+
+.loader-text {
+  position: relative;
+  margin-top: 15px;
+  color: #77738A;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .loader-logo {
+    font-size: 60px;
+  }
+
+  .loader-track {
+    width: 150px;
+  }
+}

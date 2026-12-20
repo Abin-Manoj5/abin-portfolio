@@ -1,0 +1,26 @@
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 105px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: 1.3rem;
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+  cursor: pointer;
+  z-index: 9998;
+}
+
+@media (max-width: 480px) {
+  .back-to-top {
+    right: 20px;
+    bottom: 90px;
+    width: 42px;
+    height: 42px;
+  }
+}
